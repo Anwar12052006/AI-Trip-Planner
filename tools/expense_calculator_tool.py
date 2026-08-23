@@ -12,11 +12,14 @@ class CalculatorTool:
         @tool
         def estimate_total_hotel_cost(price_per_night:str, total_days:float) -> float:
             """Calculate total hotel cost"""
-            return self.calculator.multiply(price_per_night, total_days)
+            price = float(str(price_per_night).replace("$", "").replace(",", "").strip())
+            return self.calculator.multiply(price, float(total_days))
         
         @tool
-        def calculate_total_expense(*costs: float) -> float:
-            """Calculate total expense of the trip"""
+        def calculate_total_expense(costs: List[float]) -> float:
+            """Calculate total expense of the trip given a list of costs."""
+            if isinstance(costs, (int, float)):
+                return float(costs)
             return self.calculator.calculate_total(*costs)
         
         @tool
