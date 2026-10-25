@@ -1,6 +1,18 @@
+import re
 from utils.expense_calculator import Calculator
 from typing import List
 from langchain.tools import tool
+
+
+def _parse_price(value) -> float:
+    """Extract numeric value from a price string like '3500 INR', '$50', '1,200.50 USD', etc."""
+    s = str(value).strip()
+    # Find all numeric parts (digits, dots, commas) in the string
+    match = re.search(r'[\d,]+\.?\d*', s)
+    if match:
+        return float(match.group().replace(",", ""))
+    raise ValueError(f"could not extract a numeric value from: '{s}'")
+
 
 class CalculatorTool:
     def __init__(self):
@@ -12,7 +24,7 @@ class CalculatorTool:
         @tool
         def estimate_total_hotel_cost(price_per_night:str, total_days:float) -> float:
             """Calculate total hotel cost"""
-            price = float(str(price_per_night).replace("$", "").replace(",", "").strip())
+            price = _parse_price(price_per_night)
             return self.calculator.multiply(price, float(total_days))
         
         @tool

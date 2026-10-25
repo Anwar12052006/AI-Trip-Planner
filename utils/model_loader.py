@@ -35,7 +35,8 @@ class ModelLoader(BaseModel):
             print("Loading LLM from Groq..............")
             groq_api_key = os.getenv("GROQ_API_KEY")
             model_name = self.config["llm"]["groq"]["model_name"]
-            llm=ChatGroq(model=model_name, api_key=groq_api_key)
+            max_tokens = self.config["llm"]["groq"].get("max_tokens", 800)
+            llm=ChatGroq(model=model_name, api_key=groq_api_key, max_tokens=max_tokens)
         elif self.model_provider == "openai":
             print("Loading LLM from OpenAI..............")
             openai_api_key = os.getenv("OPENAI_API_KEY")
